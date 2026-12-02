@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import RadarChart from './RadarChart.vue'
+import ScaleTooltip from './ScaleTooltip.vue'
 import { SCALES } from '../data/cultureData.js'
 import { ArrowLeftRight, AlertTriangle, CheckCircle2, Zap } from 'lucide-vue-next'
 
@@ -147,8 +148,8 @@ const averageGap = computed(() => {
 <template>
   <div class="space-y-6">
     <!-- Preset Shortcuts Banner -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
-      <div class="flex items-center gap-2 mb-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
+    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div class="flex items-center gap-2 mb-2.5 text-sm font-bold text-slate-500 uppercase tracking-wider">
         <Zap class="w-4 h-4 text-amber-500" />
         <span>Meyer's Classic Book Matchups</span>
       </div>
@@ -157,13 +158,13 @@ const averageGap = computed(() => {
           v-for="p in presets"
           :key="p.label"
           @click="applyPreset(p)"
-          class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-all text-left"
+          class="px-3.5 py-2 rounded-lg text-sm font-medium border transition-all text-left"
           :class="countryAId === p.a && countryBId === p.b
             ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
             : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300'"
         >
           <span class="font-bold block">{{ p.label }}</span>
-          <span class="text-[10px] opacity-80 line-clamp-1">{{ p.desc }}</span>
+          <span class="text-xs opacity-80 line-clamp-1">{{ p.desc }}</span>
         </button>
       </div>
     </div>
@@ -172,12 +173,12 @@ const averageGap = computed(() => {
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
       <!-- Country A Selector -->
       <div class="md:col-span-5 p-3 rounded-xl border-2 border-indigo-200 bg-indigo-50/30">
-        <label class="text-[11px] font-bold text-indigo-900 uppercase tracking-wider block mb-1">
+        <label class="text-xs font-bold text-indigo-900 uppercase tracking-wider block mb-1.5">
           Country 1 (Primary)
         </label>
         <select
           v-model="countryAId"
-          class="w-full text-base font-bold bg-white text-slate-900 border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500"
+          class="w-full text-lg font-bold bg-white text-slate-900 border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500"
         >
           <option v-for="c in countries" :key="c.id" :value="c.id">
             {{ c.flag }} {{ c.name }} ({{ c.region }})
@@ -198,12 +199,12 @@ const averageGap = computed(() => {
 
       <!-- Country B Selector -->
       <div class="md:col-span-5 p-3 rounded-xl border-2 border-pink-200 bg-pink-50/30">
-        <label class="text-[11px] font-bold text-pink-900 uppercase tracking-wider block mb-1">
+        <label class="text-xs font-bold text-pink-900 uppercase tracking-wider block mb-1.5">
           Country 2 (Comparative)
         </label>
         <select
           v-model="countryBId"
-          class="w-full text-base font-bold bg-white text-slate-900 border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-pink-500"
+          class="w-full text-lg font-bold bg-white text-slate-900 border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-pink-500"
         >
           <option v-for="c in countries" :key="c.id" :value="c.id">
             {{ c.flag }} {{ c.name }} ({{ c.region }})
@@ -218,11 +219,11 @@ const averageGap = computed(() => {
       <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col items-center">
         <div class="w-full flex items-center justify-between mb-4">
           <div>
-            <h3 class="font-bold text-slate-900 text-base">Superimposed 8-Scale Radar</h3>
-            <p class="text-xs text-slate-500">Visual overlap and divergence across all dimensions</p>
+            <h3 class="font-bold text-slate-900 text-lg">Superimposed 8-Scale Radar</h3>
+            <p class="text-sm text-slate-500">Visual overlap and divergence across all dimensions</p>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+            <span class="text-sm font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
               Avg Gap: <strong class="text-slate-900">{{ averageGap }}/10</strong>
             </span>
           </div>
@@ -236,8 +237,8 @@ const averageGap = computed(() => {
         <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
           <AlertTriangle class="w-5 h-5 text-amber-500 shrink-0" />
           <div>
-            <h3 class="font-bold text-slate-900 text-sm">Potential Friction Hotspots</h3>
-            <p class="text-xs text-slate-500">Scales with the highest divergence</p>
+            <h3 class="font-bold text-slate-900 text-base">Potential Friction Hotspots</h3>
+            <p class="text-sm text-slate-500">Scales with the highest divergence</p>
           </div>
         </div>
 
@@ -245,34 +246,36 @@ const averageGap = computed(() => {
           <div
             v-for="item in scaleComparisons.filter(s => s.severity !== 'low')"
             :key="item.scale.id"
-            class="p-3.5 rounded-xl border text-xs"
+            class="p-4 rounded-xl border text-sm"
             :class="item.severity === 'high' ? 'bg-red-50/70 border-red-200' : 'bg-amber-50/70 border-amber-200'"
           >
-            <div class="flex items-center justify-between font-bold mb-1">
-              <span class="text-slate-900 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full" :style="{ backgroundColor: item.scale.color }"></span>
-                {{ item.scale.name }}
-              </span>
+            <div class="flex items-center justify-between font-bold mb-1.5">
+              <ScaleTooltip :scale="item.scale">
+                <span class="text-slate-900 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full" :style="{ backgroundColor: item.scale.color }"></span>
+                  {{ item.scale.name }}
+                </span>
+              </ScaleTooltip>
               <span
-                class="px-2 py-0.5 rounded text-[10px] font-mono font-bold"
+                class="px-2 py-0.5 rounded text-xs font-mono font-bold"
                 :class="item.severity === 'high' ? 'bg-red-200/70 text-red-900' : 'bg-amber-200/70 text-amber-900'"
               >
                 Δ {{ item.gap.toFixed(1) }} pts
               </span>
             </div>
 
-            <p class="text-[11px] text-slate-700 leading-relaxed">
+            <p class="text-sm text-slate-700 leading-relaxed">
               {{ item.frictionDiagnosis || item.scale.practicalTip }}
             </p>
           </div>
 
           <div
             v-if="scaleComparisons.filter(s => s.severity !== 'low').length === 0"
-            class="p-6 text-center text-slate-500 text-xs bg-emerald-50 rounded-xl border border-emerald-200"
+            class="p-6 text-center text-slate-500 text-sm bg-emerald-50 rounded-xl border border-emerald-200"
           >
             <CheckCircle2 class="w-8 h-8 text-emerald-600 mx-auto mb-2" />
-            <p class="font-bold text-emerald-900">Very High Cultural Alignment</p>
-            <p class="text-emerald-700 text-[11px] mt-1">These two cultures share remarkably close habits across the 8 scales.</p>
+            <p class="font-bold text-emerald-900 text-base">Very High Cultural Alignment</p>
+            <p class="text-emerald-700 text-sm mt-1">These two cultures share remarkably close habits across the 8 scales.</p>
           </div>
         </div>
       </div>
@@ -282,8 +285,8 @@ const averageGap = computed(() => {
     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
       <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-slate-900 text-base">Full Scale-by-Scale Gap Breakdown</h3>
-          <p class="text-xs text-slate-500">Sorted from greatest divergence to greatest convergence</p>
+          <h3 class="font-bold text-slate-900 text-lg">Full Scale-by-Scale Gap Breakdown</h3>
+          <p class="text-sm text-slate-500">Sorted from greatest divergence to greatest convergence</p>
         </div>
       </div>
 
@@ -293,22 +296,24 @@ const averageGap = computed(() => {
           :key="item.scale.id"
           class="p-4 hover:bg-slate-50/60 transition-colors"
         >
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs mb-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm mb-2">
             <div class="flex items-center gap-2">
               <span
-                class="w-6 h-6 rounded-md flex items-center justify-center font-bold text-[11px]"
+                class="w-7 h-7 rounded-md flex items-center justify-center font-bold text-xs"
                 :style="{ backgroundColor: `${item.scale.color}15`, color: item.scale.color }"
               >
                 {{ item.scale.number }}
               </span>
-              <div>
-                <span class="font-bold text-slate-900 text-sm">{{ item.scale.name }}</span>
-                <span class="text-slate-500 text-[11px] ml-2 font-mono">({{ item.scale.leftPole }} ↔ {{ item.scale.rightPole }})</span>
+              <div class="flex flex-wrap items-center gap-x-2">
+                <ScaleTooltip :scale="item.scale">
+                  <span class="font-bold text-slate-900 text-base">{{ item.scale.name }}</span>
+                </ScaleTooltip>
+                <span class="text-slate-500 text-xs font-mono">({{ item.scale.leftPole }} ↔ {{ item.scale.rightPole }})</span>
               </div>
             </div>
 
             <!-- Scores Comparison -->
-            <div class="flex items-center gap-4 text-xs font-mono">
+            <div class="flex items-center gap-4 text-sm font-mono">
               <div class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
                 <span class="font-bold text-indigo-900">{{ countryA.code }}: {{ item.scoreA.toFixed(1) }}</span>
@@ -319,7 +324,7 @@ const averageGap = computed(() => {
                 <span class="font-bold text-pink-900">{{ countryB.code }}: {{ item.scoreB.toFixed(1) }}</span>
               </div>
               <span
-                class="px-2 py-0.5 rounded font-bold text-[11px]"
+                class="px-2 py-0.5 rounded font-bold text-xs"
                 :class="item.severity === 'high' ? 'bg-red-100 text-red-800' : item.severity === 'medium' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'"
               >
                 Δ {{ item.gap.toFixed(1) }}
@@ -328,10 +333,10 @@ const averageGap = computed(() => {
           </div>
 
           <!-- Dual Slider Comparison Bar -->
-          <div class="relative h-4 bg-slate-100 rounded-full my-2.5">
+          <div class="relative h-4 bg-slate-100 rounded-full my-3">
             <!-- Pin A -->
             <div
-              class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-indigo-600 text-white font-bold text-[10px] flex items-center justify-center shadow-md ring-2 ring-white z-20"
+              class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-indigo-600 text-white font-bold text-[11px] flex items-center justify-center shadow-md ring-2 ring-white z-20"
               :style="{ left: `${(item.scoreA / 10) * 100}%` }"
               :title="`${countryA.name}: ${item.scoreA}`"
             >
@@ -339,7 +344,7 @@ const averageGap = computed(() => {
             </div>
             <!-- Pin B -->
             <div
-              class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-pink-600 text-white font-bold text-[10px] flex items-center justify-center shadow-md ring-2 ring-white z-20"
+              class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-pink-600 text-white font-bold text-[11px] flex items-center justify-center shadow-md ring-2 ring-white z-20"
               :style="{ left: `${(item.scoreB / 10) * 100}%` }"
               :title="`${countryB.name}: ${item.scoreB}`"
             >

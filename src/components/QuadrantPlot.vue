@@ -39,15 +39,15 @@ function getCoords(country) {
     <!-- Matrix Header -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
       <div>
-        <h3 class="text-xl font-bold text-slate-900 tracking-tight">
+        <h3 class="text-2xl font-bold text-slate-900 tracking-tight">
           {{ matrix.title }}
         </h3>
-        <p class="text-xs text-slate-500 font-medium">
+        <p class="text-sm text-slate-500 font-medium">
           {{ matrix.subtitle }}
         </p>
       </div>
 
-      <div class="flex items-center gap-2 text-xs">
+      <div class="flex items-center gap-2 text-sm">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold border border-indigo-100">
           <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
           Interactive 2D Matrix
@@ -123,7 +123,7 @@ function getCoords(country) {
           <text
             :x="padding"
             :y="size - padding + 28"
-            class="text-[11px] font-bold fill-slate-700"
+            class="text-xs font-bold fill-slate-700"
           >
             ← {{ matrix.xAxis.leftLabel }}
           </text>
@@ -132,7 +132,7 @@ function getCoords(country) {
             :x="size - padding"
             :y="size - padding + 28"
             text-anchor="end"
-            class="text-[11px] font-bold fill-slate-700"
+            class="text-xs font-bold fill-slate-700"
           >
             {{ matrix.xAxis.rightLabel }} →
           </text>
@@ -142,7 +142,7 @@ function getCoords(country) {
             :x="padding - 10"
             :y="size - padding"
             text-anchor="end"
-            class="text-[11px] font-bold fill-slate-700"
+            class="text-xs font-bold fill-slate-700"
           >
             {{ matrix.yAxis.leftLabel }}
           </text>
@@ -151,7 +151,7 @@ function getCoords(country) {
             :x="padding - 10"
             :y="padding + 10"
             text-anchor="end"
-            class="text-[11px] font-bold fill-slate-700"
+            class="text-xs font-bold fill-slate-700"
           >
             {{ matrix.yAxis.rightLabel }}
           </text>
@@ -183,9 +183,9 @@ function getCoords(country) {
 
             <!-- Country label tag -->
             <text
-              y="18"
+              y="19"
               text-anchor="middle"
-              class="text-[9px] font-bold font-mono tracking-wider transition-all"
+              class="text-[10px] font-bold font-mono tracking-wider transition-all"
               :class="selectedCountry?.id === country.id ? 'fill-indigo-600 font-extrabold' : 'fill-slate-600'"
             >
               {{ country.code }}
@@ -196,14 +196,14 @@ function getCoords(country) {
         <!-- Hover Popover -->
         <div
           v-if="hoveredCountry"
-          class="absolute top-4 right-4 max-w-xs p-3 bg-slate-900/95 text-white rounded-xl shadow-2xl backdrop-blur text-xs z-30 pointer-events-none animate-in fade-in"
+          class="absolute top-4 right-4 max-w-xs p-3.5 bg-slate-900/95 text-white rounded-xl shadow-2xl backdrop-blur text-sm z-30 pointer-events-none animate-in fade-in"
         >
-          <div class="flex items-center gap-2 font-bold text-sm mb-1">
+          <div class="flex items-center gap-2 font-bold text-base mb-1">
             <span>{{ hoveredCountry.flag }}</span>
             <span>{{ hoveredCountry.name }}</span>
             <span class="text-slate-400 font-mono text-xs">({{ hoveredCountry.code }})</span>
           </div>
-          <div class="space-y-1 text-slate-300 text-[11px] mb-2">
+          <div class="space-y-1 text-slate-300 text-xs mb-2">
             <div>
               <span class="text-slate-400">{{ matrix.xAxis.name }}:</span>
               <span class="font-bold text-white ml-1">{{ hoveredCountry.scores[matrix.xAxis.id] }}/10</span>
@@ -213,7 +213,7 @@ function getCoords(country) {
               <span class="font-bold text-white ml-1">{{ hoveredCountry.scores[matrix.yAxis.id] }}/10</span>
             </div>
           </div>
-          <p class="text-[11px] text-indigo-300 italic">
+          <p class="text-xs text-indigo-300 italic leading-relaxed">
             {{ hoveredCountry.keyInsights[0] }}
           </p>
         </div>
@@ -221,14 +221,14 @@ function getCoords(country) {
 
       <!-- Quadrant Breakdown Legend Cards -->
       <div class="w-full lg:w-80 flex flex-col gap-3">
-        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+        <h4 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">
           Quadrant Characteristics
         </h4>
 
         <div
           v-for="(quad, idx) in matrix.quadrantLabels"
           :key="idx"
-          class="p-3.5 rounded-xl border transition-all text-xs"
+          class="p-4 rounded-xl border transition-all text-sm"
           :class="[
             idx === 0 ? 'bg-blue-50/70 border-blue-200' :
             idx === 1 ? 'bg-purple-50/70 border-purple-200' :
@@ -238,18 +238,18 @@ function getCoords(country) {
         >
           <div class="font-bold text-slate-900 mb-1 flex items-center justify-between">
             <span>{{ quad.name }}</span>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/80 border border-slate-200">
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-white/80 border border-slate-200">
               Q{{ idx + 1 }}
             </span>
           </div>
-          <p class="text-slate-600 text-[11px] leading-relaxed mb-2">
+          <p class="text-slate-600 text-sm leading-relaxed mb-2">
             {{ quad.description }}
           </p>
-          <div class="flex flex-wrap gap-1">
+          <div class="flex flex-wrap gap-1.5">
             <span
               v-for="ex in quad.examples"
               :key="ex"
-              class="px-1.5 py-0.5 bg-white rounded text-[10px] font-medium text-slate-700 shadow-2xs border border-slate-200"
+              class="px-2 py-0.5 bg-white rounded text-xs font-medium text-slate-700 shadow-2xs border border-slate-200"
             >
               {{ ex }}
             </span>
@@ -264,10 +264,10 @@ function getCoords(country) {
         💡
       </div>
       <div>
-        <div class="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-0.5">
+        <div class="text-sm font-semibold uppercase tracking-wider text-indigo-400 mb-0.5">
           Erin Meyer's Key Book Takeaway
         </div>
-        <p class="text-xs text-slate-200 leading-relaxed">
+        <p class="text-sm text-slate-200 leading-relaxed">
           {{ matrix.meyerTakeaway }}
         </p>
       </div>

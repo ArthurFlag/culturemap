@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 
 const props = defineProps({
   countries: {
@@ -49,6 +49,31 @@ const axes = computed(() => {
   })
 })
 
+const hoveredScale = ref(null)
+const tooltipStyle = ref({})
+
+function showScaleTooltip(scale, event) {
+  const rect = event.currentTarget.getBoundingClientRect()
+  const margin = 12
+  const width = Math.min(340, window.innerWidth - margin * 2)
+  let left = rect.left + rect.width / 2 - width / 2
+  left = Math.max(margin, Math.min(left, window.innerWidth - width - margin))
+  const spaceBelow = window.innerHeight - rect.bottom
+  const placeAbove = spaceBelow < 240 && rect.top > spaceBelow
+
+  tooltipStyle.value = {
+    width: `${width}px`,
+    left: `${left}px`,
+    top: placeAbove ? `${rect.top - 10}px` : `${rect.bottom + 10}px`,
+    transform: placeAbove ? 'translateY(-100%)' : 'none'
+  }
+  hoveredScale.value = scale
+}
+
+function hideScaleTooltip() {
+  hoveredScale.value = null
+}
+
 // Generate polygon SVG path for a country
 function getPolygonPath(country) {
   if (!country || !country.scores) return ''
@@ -91,7 +116,7 @@ function getPolygonPath(country) {
           :x="center"
           :y="center - (level / 10 * radius) + 3"
           text-anchor="middle"
-          class="text-[9px] fill-slate-400 font-mono font-medium"
+          class="text-[11px] fill-slate-400 font-mono font-medium"
         >
           {{ level }}
         </text>
@@ -114,7 +139,9 @@ function getPolygonPath(country) {
           :y="axis.labelY"
           text-anchor="middle"
           dominant-baseline="central"
-          class="text-[11px] font-semibold fill-slate-700 tracking-tight"
+          class="text-xs font-semibold fill-slate-700 hover:fill-indigo-600 tracking-tight cursor-help transition-colors"
+          @mouseenter="showScaleTooltip(axis.scale, $event)"
+          @mouseleave="hideScaleTooltip"
         >
           {{ axis.scale.shortName }}
         </text>
@@ -151,11 +178,35 @@ function getPolygonPath(country) {
       <div
         v-for="c in countries"
         :key="c.name"
-        class="flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-white border shadow-sm"
+        class="flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold bg-white border shadow-sm"
       >
         <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: c.color }"></span>
         <span>{{ c.flag }} {{ c.name }}</span>
       </div>
     </div>
+
+    <!-- Hover Tooltip for Radar Spoke Labels -->
+    <Teleport to="body">
+      <div
+        v-if="hoveredScale"
+        role="tooltip"
+        :style="tooltipStyle"
+        class="fixed z-[100] p-3.5 rounded-xl bg-slate-900/95 text-white shadow-2xl border border-slate-700/80 backdrop-blur-sm pointer-events-none text-left"
+      >
+        <div class="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-slate-700/80">
+          <span class="font-bold text-sm text-white">{{ hoveredScale.number }}. {{ hoveredScale.name }}</span>
+          <span class="text-xs text-slate-300">{{ hoveredScale.shortName }}</span>
+        </div>
+        <p class="text-xs text-indigo-300 font-medium mb-2">{{ hoveredScale.question }}</p>
+        <div class="space-y-1.5 text-xs">
+          <div class="text-slate-300">
+            <strong class="text-white">0 — {{ hoveredScale.leftPole }}:</strong> {{ hoveredScale.leftDesc }}
+          </div>
+          <div class="text-slate-300">
+            <strong class="text-white">10 — {{ hoveredScale.rightPole }}:</strong> {{ hoveredScale.rightDesc }}
+          </div>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>

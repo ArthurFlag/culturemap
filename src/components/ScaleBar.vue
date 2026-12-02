@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
+import ScaleTooltip from './ScaleTooltip.vue'
 
 const props = defineProps({
   scale: {
@@ -53,23 +54,25 @@ function getCompareColor(countryId) {
 <template>
   <div class="bg-white rounded-xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-shadow">
     <!-- Header of Scale -->
-    <div class="flex items-center justify-between mb-3">
-      <div class="flex items-center gap-2.5">
+    <div class="flex items-center justify-between mb-3.5">
+      <div class="flex items-center gap-3">
         <span
-          class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs"
+          class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm"
           :style="{ backgroundColor: `${scale.color}15`, color: scale.color }"
         >
           {{ scale.number }}
         </span>
         <div>
-          <h3 class="font-bold text-slate-900 text-base leading-tight">
-            {{ scale.name }}
-          </h3>
-          <p class="text-xs text-slate-500">{{ scale.question }}</p>
+          <ScaleTooltip :scale="scale">
+            <h3 class="font-bold text-slate-900 text-lg leading-tight">
+              {{ scale.name }}
+            </h3>
+          </ScaleTooltip>
+          <p class="text-sm text-slate-500">{{ scale.question }}</p>
         </div>
       </div>
       <span
-        class="text-xs px-2.5 py-1 rounded-full font-medium"
+        class="text-sm px-3 py-1 rounded-full font-medium"
         :style="{ backgroundColor: `${scale.color}15`, color: scale.color }"
       >
         {{ scale.shortName }}
@@ -77,23 +80,23 @@ function getCompareColor(countryId) {
     </div>
 
     <!-- Poles Definition -->
-    <div class="grid grid-cols-2 gap-4 text-xs mb-3.5">
-      <div class="bg-slate-50/80 p-2.5 rounded-lg border border-slate-100">
+    <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+      <div class="bg-slate-50/80 p-3 rounded-lg border border-slate-100">
         <div class="font-bold text-slate-800 flex items-center gap-1.5 mb-1">
           <span class="w-2 h-2 rounded-full" :style="{ backgroundColor: scale.color }"></span>
           {{ scale.leftPole }}
         </div>
-        <p class="text-slate-600 text-[11px] leading-relaxed line-clamp-2" :title="scale.leftDesc">
+        <p class="text-slate-600 text-sm leading-relaxed line-clamp-3" :title="scale.leftDesc">
           {{ scale.leftDesc }}
         </p>
       </div>
 
-      <div class="bg-slate-50/80 p-2.5 rounded-lg border border-slate-100 text-right">
+      <div class="bg-slate-50/80 p-3 rounded-lg border border-slate-100 text-right">
         <div class="font-bold text-slate-800 flex items-center justify-end gap-1.5 mb-1">
           {{ scale.rightPole }}
           <span class="w-2 h-2 rounded-full bg-slate-400"></span>
         </div>
-        <p class="text-slate-600 text-[11px] leading-relaxed line-clamp-2" :title="scale.rightDesc">
+        <p class="text-slate-600 text-sm leading-relaxed line-clamp-3" :title="scale.rightDesc">
           {{ scale.rightDesc }}
         </p>
       </div>
@@ -110,9 +113,9 @@ function getCompareColor(countryId) {
         ></div>
 
         <!-- 0, 5, 10 Tick marks -->
-        <div class="absolute left-0 top-3 text-[10px] font-mono text-slate-400">0</div>
-        <div class="absolute left-1/2 -translate-x-1/2 top-3 text-[10px] font-mono text-slate-400">5</div>
-        <div class="absolute right-0 top-3 text-[10px] font-mono text-slate-400">10</div>
+        <div class="absolute left-0 top-3 text-xs font-mono text-slate-400">0</div>
+        <div class="absolute left-1/2 -translate-x-1/2 top-3 text-xs font-mono text-slate-400">5</div>
+        <div class="absolute right-0 top-3 text-xs font-mono text-slate-400">10</div>
       </div>
 
       <!-- Country Pins -->
@@ -137,7 +140,7 @@ function getCompareColor(countryId) {
         >
           <!-- Flag & Bubble -->
           <div
-            class="px-1.5 py-0.5 rounded-md text-[11px] shadow-sm font-semibold flex items-center gap-1 border transition-all"
+            class="px-1.5 py-0.5 rounded-md text-xs shadow-sm font-semibold flex items-center gap-1 border transition-all"
             :class="[
               isHighlighted(country)
                 ? 'bg-slate-900 text-white border-slate-900 shadow-md ring-2 ring-indigo-400'
@@ -150,7 +153,7 @@ function getCompareColor(countryId) {
             } : {}"
           >
             <span>{{ country.flag }}</span>
-            <span class="text-[10px] tracking-tight font-mono">{{ country.code }}</span>
+            <span class="text-[11px] tracking-tight font-mono">{{ country.code }}</span>
           </div>
 
           <!-- Vertical tick line -->
@@ -165,9 +168,9 @@ function getCompareColor(countryId) {
         <!-- Tooltip on hover -->
         <div
           v-if="hoveredCountry === country.id"
-          class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 p-2.5 bg-slate-900 text-white text-xs rounded-lg shadow-xl pointer-events-none z-50 text-left animate-in fade-in zoom-in-95 duration-150"
+          class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-slate-900 text-white text-sm rounded-lg shadow-xl pointer-events-none z-50 text-left animate-in fade-in zoom-in-95 duration-150"
         >
-          <div class="flex items-center justify-between pb-1 border-b border-slate-800 mb-1">
+          <div class="flex items-center justify-between pb-1.5 border-b border-slate-800 mb-1.5">
             <span class="font-bold flex items-center gap-1.5">
               <span>{{ country.flag }}</span> {{ country.name }}
             </span>
@@ -175,10 +178,10 @@ function getCompareColor(countryId) {
               {{ country.scores[scale.id].toFixed(1) }}/10
             </span>
           </div>
-          <p class="text-[11px] text-slate-300 line-clamp-3">
+          <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">
             {{ country.keyInsights[0] }}
           </p>
-          <div class="mt-1 text-[10px] text-slate-400 italic">
+          <div class="mt-1.5 text-xs text-slate-400 italic">
             Click to inspect country profile
           </div>
         </div>
@@ -186,9 +189,9 @@ function getCompareColor(countryId) {
     </div>
 
     <!-- Practical Tip Footer -->
-    <div class="mt-2 pt-3 border-t border-slate-100 flex items-start gap-2 text-xs text-slate-600 bg-slate-50/50 p-2.5 rounded-lg">
+    <div class="mt-2 pt-3 border-t border-slate-100 flex items-start gap-2.5 text-sm text-slate-600 bg-slate-50/50 p-3 rounded-lg">
       <span class="font-bold text-slate-800 shrink-0">Erin Meyer's Rule:</span>
-      <p class="text-[11px] text-slate-600 leading-relaxed">{{ scale.practicalTip }}</p>
+      <p class="text-sm text-slate-600 leading-relaxed">{{ scale.practicalTip }}</p>
     </div>
   </div>
 </template>
