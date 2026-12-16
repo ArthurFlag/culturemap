@@ -11,12 +11,14 @@ const props = defineProps({
   }
 })
 
-// Current team members: list of { id, countryId, name }
+// Current team members: list of { id, countryId, role }
 const teamMembers = ref([
-  { id: '1', countryId: 'us', role: 'Product Manager' },
-  { id: '2', countryId: 'fr', role: 'Lead Architect' },
-  { id: '3', countryId: 'jp', role: 'Quality Engineer' },
-  { id: '4', countryId: 'de', role: 'DevOps Engineer' }
+  { id: '1', countryId: 'il', role: 'CTO' },
+  { id: '2', countryId: 'ru', role: 'PM' },
+  { id: '3', countryId: 'fr', role: 'Developer' },
+  { id: '4', countryId: 'in', role: 'Developer' },
+  { id: '5', countryId: 'it', role: 'Designer' },
+  { id: '6', countryId: 'de', role: 'Tech Writer' }
 ])
 
 const selectedCountryToAdd = ref('nl')
