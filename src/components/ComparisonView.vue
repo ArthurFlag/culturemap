@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import RadarChart from './RadarChart.vue'
 import ScaleTooltip from './ScaleTooltip.vue'
 import { SCALES } from '../data/cultureData.js'
-import { ArrowLeftRight, AlertTriangle, CheckCircle2, Zap } from 'lucide-vue-next'
+import { ArrowLeftRight, AlertTriangle, CheckCircle2, Zap, ChevronDown } from 'lucide-vue-next'
 
 const props = defineProps({
   countries: {
@@ -176,14 +176,17 @@ const averageGap = computed(() => {
         <label class="text-xs font-bold text-indigo-900 uppercase tracking-wider block mb-1.5">
           Country 1 (Primary)
         </label>
-        <select
-          v-model="countryAId"
-          class="w-full text-lg font-bold bg-white text-slate-900 border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500"
-        >
-          <option v-for="c in countries" :key="c.id" :value="c.id">
-            {{ c.flag }} {{ c.name }} ({{ c.region }})
-          </option>
-        </select>
+        <div class="relative">
+          <select
+            v-model="countryAId"
+            class="w-full text-lg font-bold bg-white text-slate-900 border border-slate-300 rounded-lg py-2.5 pl-3 pr-10 appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option v-for="c in countries" :key="c.id" :value="c.id">
+              {{ c.flag }} {{ c.name }} ({{ c.region }})
+            </option>
+          </select>
+          <ChevronDown class="w-5 h-5 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+        </div>
       </div>
 
       <!-- Swap Button -->
@@ -202,14 +205,17 @@ const averageGap = computed(() => {
         <label class="text-xs font-bold text-pink-900 uppercase tracking-wider block mb-1.5">
           Country 2 (Comparative)
         </label>
-        <select
-          v-model="countryBId"
-          class="w-full text-lg font-bold bg-white text-slate-900 border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-pink-500"
-        >
-          <option v-for="c in countries" :key="c.id" :value="c.id">
-            {{ c.flag }} {{ c.name }} ({{ c.region }})
-          </option>
-        </select>
+        <div class="relative">
+          <select
+            v-model="countryBId"
+            class="w-full text-lg font-bold bg-white text-slate-900 border border-slate-300 rounded-lg py-2.5 pl-3 pr-10 appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-pink-500"
+          >
+            <option v-for="c in countries" :key="c.id" :value="c.id">
+              {{ c.flag }} {{ c.name }} ({{ c.region }})
+            </option>
+          </select>
+          <ChevronDown class="w-5 h-5 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+        </div>
       </div>
     </div>
 

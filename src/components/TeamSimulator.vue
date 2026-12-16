@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import ScaleTooltip from './ScaleTooltip.vue'
 import { SCALES } from '../data/cultureData.js'
-import { Users, Plus, Trash2, ShieldCheck, Sparkles, AlertCircle } from 'lucide-vue-next'
+import { Users, Plus, Trash2, ShieldCheck, Sparkles, AlertCircle, ChevronDown } from 'lucide-vue-next'
 
 const props = defineProps({
   countries: {
@@ -11,15 +11,18 @@ const props = defineProps({
   }
 })
 
-// Current team members: list of { id, countryId, role }
-const teamMembers = ref([
+// Default team members: list of { id, countryId, role }
+const DEFAULT_TEAM = [
   { id: '1', countryId: 'il', role: 'CTO' },
   { id: '2', countryId: 'ru', role: 'PM' },
   { id: '3', countryId: 'fr', role: 'Developer' },
   { id: '4', countryId: 'in', role: 'Developer' },
   { id: '5', countryId: 'it', role: 'Designer' },
   { id: '6', countryId: 'de', role: 'Tech Writer' }
-])
+]
+
+// Current team members: list of { id, countryId, role }
+const teamMembers = ref(DEFAULT_TEAM.map(m => ({ ...m })))
 
 const selectedCountryToAdd = ref('nl')
 const memberRoleToAdd = ref('')
@@ -49,12 +52,7 @@ function getCountry(countryId) {
 // Team presets
 function loadPreset(type) {
   if (type === 'tech') {
-    teamMembers.value = [
-      { id: '1', countryId: 'us', role: 'Head of Product' },
-      { id: '2', countryId: 'in', role: 'Engineering Lead' },
-      { id: '3', countryId: 'de', role: 'Systems Engineer' },
-      { id: '4', countryId: 'br', role: 'UX Designer' }
-    ]
+    teamMembers.value = DEFAULT_TEAM.map(m => ({ ...m }))
   } else if (type === 'asia-pacific') {
     teamMembers.value = [
       { id: '1', countryId: 'jp', role: 'Country Manager' },
@@ -151,14 +149,17 @@ const topTension = computed(() => {
 
       <!-- Add Member Form -->
       <div class="flex flex-wrap items-center gap-3">
-        <select
-          v-model="selectedCountryToAdd"
-          class="text-sm font-semibold bg-white border border-slate-300 rounded-xl px-3.5 py-2 focus:ring-2 focus:ring-indigo-500"
-        >
-          <option v-for="c in sortedCountries" :key="c.id" :value="c.id">
-            {{ c.flag }} {{ c.name }}
-          </option>
-        </select>
+        <div class="relative">
+          <select
+            v-model="selectedCountryToAdd"
+            class="text-sm font-semibold bg-white border border-slate-300 rounded-xl py-2 pl-3.5 pr-10 appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option v-for="c in sortedCountries" :key="c.id" :value="c.id">
+              {{ c.flag }} {{ c.name }}
+            </option>
+          </select>
+          <ChevronDown class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+        </div>
 
         <input
           v-model="memberRoleToAdd"

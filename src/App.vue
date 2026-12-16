@@ -328,6 +328,26 @@ function handleAddToTeamFromModal(country) {
           </button>
         </div>
 
+        <!-- Region Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
+          <div class="flex items-center gap-1.5 overflow-x-auto">
+            <span class="text-sm font-bold text-slate-500 uppercase tracking-wider mr-2 hidden sm:inline">Region:</span>
+            <button
+              v-for="region in REGIONS"
+              :key="region"
+              @click="selectedRegion = region"
+              class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all"
+              :class="selectedRegion === region ? 'bg-slate-900 text-white shadow-2xs' : 'text-slate-600 hover:bg-slate-100'"
+            >
+              {{ region }}
+            </button>
+          </div>
+
+          <div class="text-sm text-slate-500 font-medium">
+            Showing <strong class="text-slate-900">{{ filteredCountries.length }}</strong> countries
+          </div>
+        </div>
+
         <QuadrantPlot
           :matrix="activeQuadrant"
           :countries="filteredCountries"
